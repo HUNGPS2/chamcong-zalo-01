@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chấm Công</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00c07f;
+    --green-dark: #009962;
+    --green-light: #e6f9f2;
+    --red: #ff4757;
+    --red-light: #fff0f1;
+    --blue: #1e6ef4;
+    --blue-light: #edf2ff;
+    --yellow: #f5a623;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1a2233;
+    --text-muted: #7a8599;
+    --border: #e4e9f0;
+    --shadow: 0 4px 24px rgba(30,50,100,0.10);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 0 40px 0;
+  }
+
+  /* HEADER */
+  .header {
+    width: 100%;
+    background: linear-gradient(135deg, #0a4fd4 0%, #1e6ef4 60%, #00c07f 100%);
+    padding: 32px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    top: -80px; right: -60px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    bottom: -40px; left: -30px;
+  }
+  .header-logo {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .header-time {
+    margin-top: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+
+  /* CARD WRAP */
+  .card-wrap {
+    width: 100%;
+    max-width: 440px;
+    padding: 0 16px;
+    margin-top: -28px;
+  }
+
+  /* STATUS CARD */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 20px;
+    margin-bottom: 14px;
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* USER INFO */
+  .user-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e6ef4, #00c07f);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .user-info .name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .user-info .id {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* STATUS BADGES */
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .badge-checkin { background: var(--green-light); color: var(--green-dark); }
+  .badge-checkout { background: var(--blue-light); color: var(--blue); }
+  .badge-pending { background: #fff8e6; color: #b07800; }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* LOCATION CARD */
+  .loc-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .loc-icon {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+  .loc-detail .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .loc-detail .coords {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-feature-settings: 'tnum';
+  }
+  .accuracy-bar-wrap {
+    margin-top: 10px;
+  }
+  .accuracy-bar-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .accuracy-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .accuracy-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s;
+  }
+
+  /* DISTANCE INDICATOR */
+  .distance-display {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .dist-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: 4px solid var(--border);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.4s;
+  }
+  .dist-circle .dist-num {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+  }
+  .dist-circle .dist-unit {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+  .dist-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .dist-text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ACTION BUTTONS */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: linear-gradient(135deg, #00c07f, #009962);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,192,127,0.35);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, #1e6ef4, #0a4fd4);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(30,110,244,0.30);
+  }
+  .btn-danger {
+    background: var(--red-light);
+    color: var(--red);
+    box-shadow: none;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none;
+  }
+  .btn-icon { font-size: 20px; }
+
+  /* RESULT STATES */
+  .result-box {
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .result-box.success { background: var(--green-light); }
+  .result-box.error   { background: var(--red-light); }
+  .result-box.info    { background: var(--blue-light); }
+  .result-icon { font-size: 24px; flex-shrink: 0; margin-top: 1px; }
+  .result-text .title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .result-text .desc {
+    font-size: 13px;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .result-box.success .title { color: var(--green-dark); }
+  .result-box.success .desc  { color: #2d7a58; }
+  .result-box.error .title   { color: var(--red); }
+  .result-box.error .desc    { color: #b03040; }
+  .result-box.info .title    { color: var(--blue); }
+  .result-box.info .desc     { color: #2a4fa0; }
+
+  /* SPINNER */
+  .spinner {
+    width: 20px; height: 20px;
+    border: 3px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* HIDE/SHOW UTILS */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">⏱ Hệ thống chấm công</div>
+  <h1>Xác nhận vị trí</h1>
+  <div class="header-time" id="liveTime">--:--:--</div>
+</div>
+
+<div class="card-wrap">
+
+  <!-- USER INFO -->
+  <div class="card" id="cardUser">
+    <div class="card-label">Nhân viên</div>
+    <div class="user-row">
+      <div class="avatar" id="avatarLetter">?</div>
+      <div class="user-info">
+        <div class="name" id="userName">Đang tải...</div>
+        <div class="id" id="userId">Mã NV: ---</div>
+      </div>
+    </div>
+    <div class="badge-row" id="statusBadges"></div>
+  </div>
+
+  <!-- LOCATION INFO -->
+  <div class="card" id="cardLocation">
+    <div class="card-label">Vị trí hiện tại</div>
+    <div class="loc-row">
+      <div class="loc-icon">📍</div>
+      <div class="loc-detail">
+        <div class="title" id="locTitle">Đang lấy vị trí...</div>
+        <div class="coords" id="locCoords">---</div>
+      </div>
+    </div>
+    <div class="accuracy-bar-wrap" id="accuracyWrap" style="display:none">
+      <div class="accuracy-bar-label">
+        <span>Độ chính xác GPS</span>
+        <span id="accuracyLabel">---</span>
+      </div>
+      <div class="accuracy-bar">
+        <div class="accuracy-bar-fill" id="accuracyFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISTANCE -->
+  <div class="card hidden" id="cardDistance">
+    <div class="card-label">Khoảng cách văn phòng</div>
+    <div class="distance-display">
+      <div class="dist-circle" id="distCircle">
+        <div class="dist-num" id="distNum">---</div>
+        <div class="dist-unit">mét</div>
+      </div>
+      <div class="dist-text" id="distText">Đang tính toán...</div>
+    </div>
+  </div>
+
+  <!-- RESULT BOX -->
+  <div class="card hidden" id="cardResult">
+    <div class="result-box" id="resultBox">
+      <div class="result-icon" id="resultIcon">ℹ️</div>
+      <div class="result-text">
+        <div class="title" id="resultTitle">---</div>
+        <div class="desc" id="resultDesc">---</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="card">
+    <div class="card-label">Hành động</div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="btnCheckin" disabled>
+        <span class="btn-icon">✅</span> Check-in hôm nay
+      </button>
+      <button class="btn btn-secondary" id="btnCheckout" disabled>
+        <span class="btn-icon">🚪</span> Check-out
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">Thông tin chấm công được ghi nhận tự động<br>vào Google Sheets của công ty.</div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG — Chỉnh sửa phần này
+// ============================================================
+const CONFIG = {
+  // URL webhook n8n nhận tọa độ (thay bằng URL thật của bạn)
+  webhookUrl: "https://n8n.cpart.vn/webhook/chamcong",
+  // Bán kính cho phép chấm công (mét)
+  allowedRadius: 200,
+  // Token xác thực từ URL param (truyền qua link Zalo gửi)
+  // Link mẫu: https://yourpage.github.io/chamcong.html?token=ABC&nv_id=NV001
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  lat: null, lng: null, accuracy: null,
+  nvId: null, tenNv: null, maNv: null,
+  token: null,
+  type: null,         // 'checkin' | 'checkout'
+  distance: null,
+  checkinDone: false,
+  checkoutCount: 0,
+  officeRadius: CONFIG.allowedRadius,
+};
+
+// ============================================================
+// UTILS
+// ============================================================
+function getParam(name) {
+  return new URLSearchParams(window.location.search).get(name);
+}
+
+function haversine(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+}
+
+function formatTime(d) {
+  return d.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+}
+function formatDate(d) {
+  return d.toLocaleDateString('vi-VN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+}
+
+// ============================================================
+// CLOCK
+// ============================================================
+function startClock() {
+  const el = document.getElementById('liveTime');
+  function tick() { el.textContent = formatTime(new Date()) + ' — ' + formatDate(new Date()); }
+  tick(); setInterval(tick, 1000);
+}
+
+// ============================================================
+// LOAD USER INFO FROM URL PARAMS
+// ============================================================
+function loadUserFromParams() {
+  state.nvId    = getParam('nv_id')   || '???';
+  state.tenNv   = getParam('ten_nv')  || 'Không xác định';
+  state.maNv    = getParam('ma_nv')   || '---';
+  state.token   = getParam('token')   || '';
+  state.checkinDone = getParam('checkin') === '1';
+  state.checkoutCount = parseInt(getParam('checkout_count') || '0');
+  // office coords passed in link
+  state.officeLat = parseFloat(getParam('olat') || '0');
+  state.officeLng = parseFloat(getParam('olng') || '0');
+
+  document.getElementById('avatarLetter').textContent = state.tenNv.charAt(0).toUpperCase();
+  document.getElementById('userName').textContent      = state.tenNv;
+  document.getElementById('userId').textContent        = 'Mã NV: ' + state.maNv;
+  renderStatusBadges();
+}
+
+function renderStatusBadges() {
+  const el = document.getElementById('statusBadges');
+  el.innerHTML = '';
+  if (state.checkinDone) {
+    el.innerHTML += `<span class="badge badge-checkin"><span class="badge-dot"></span>Đã Check-in</span>`;
+  } else {
+    el.innerHTML += `<span class="badge badge-pending"><span class="badge-dot"></span>Chưa Check-in</span>`;
+  }
+  if (state.checkoutCount > 0) {
+    el.innerHTML += `<span class="badge badge-checkout"><span class="badge-dot"></span>Check-out: ${state.checkoutCount} lần</span>`;
+  }
+}
+
+// ============================================================
+// GEOLOCATION
+// ============================================================
+function startGeolocation() {
+  const locTitle  = document.getElementById('locTitle');
+  const locCoords = document.getElementById('locCoords');
+  const accuracyWrap = document.getElementById('accuracyWrap');
+
+  if (!navigator.geolocation) {
+    locTitle.textContent = '❌ Trình duyệt không hỗ trợ GPS';
+    showResult('error', '❌', 'Không hỗ trợ', 'Trình duyệt này không cho phép lấy vị trí. Vui lòng mở bằng Chrome hoặc Safari.');
+    return;
+  }
+
+  locTitle.textContent = 'Đang lấy vị trí GPS...';
+
+  const watchId = navigator.geolocation.watchPosition(
+    pos => {
+      state.lat      = pos.coords.latitude;
+      state.lng      = pos.coords.longitude;
+      state.accuracy = Math.round(pos.coords.accuracy);
+
+      locTitle.textContent  = 'Đã xác định vị trí';
+      locCoords.textContent = `${state.lat.toFixed(6)}, ${state.lng.toFixed(6)}`;
+
+      // Accuracy bar
+      accuracyWrap.style.display = '';
+      const pct = Math.max(0, Math.min(100, 100 - (state.accuracy / 5)));
+      document.getElementById('accuracyFill').style.width = pct + '%';
+      document.getElementById('accuracyFill').style.background =
+        state.accuracy < 20 ? '#00c07f' : state.accuracy < 50 ? '#f5a623' : '#ff4757';
+      document.getElementById('accuracyLabel').textContent = `±${state.accuracy}m`;
+
+      // Distance
+      if (state.officeLat && state.officeLng) {
+        state.distance = haversine(state.lat, state.lng, state.officeLat, state.officeLng);
+        updateDistanceUI();
+      }
+
+      updateButtons();
+    },
+    err => {
+      locTitle.textContent = '❌ Không lấy được vị trí';
+      let msg = 'Lỗi không xác định.';
+      if (err.code === 1) msg = 'Bạn đã từ chối quyền truy cập vị trí. Vui lòng bật lại trong cài đặt trình duyệt.';
+      if (err.code === 2) msg = 'Không thể xác định vị trí. Hãy thử bật GPS hoặc WiFi.';
+      if (err.code === 3) msg = 'Lấy vị trí quá lâu. Thử lại nhé.';
+      showResult('error', '📡', 'Lỗi GPS', msg);
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+  );
+}
+
+function updateDistanceUI() {
+  const d = state.distance;
+  const card = document.getElementById('cardDistance');
+  card.classList.remove('hidden');
+
+  document.getElementById('distNum').textContent = d;
+  const circle = document.getElementById('distCircle');
+  const distText = document.getElementById('distText');
+
+  if (d <= state.officeRadius) {
+    circle.style.borderColor = '#00c07f';
+    distText.innerHTML = `<strong>✅ Trong phạm vi cho phép</strong><br>Bán kính tối đa: ${state.officeRadius}m`;
+  } else {
+    circle.style.borderColor = '#ff4757';
+    distText.innerHTML = `<strong>⚠️ Ngoài phạm vi (${d - state.officeRadius}m)</strong><br>Bán kính tối đa: ${state.officeRadius}m. Bạn cần ở gần văn phòng hơn.`;
+  }
+}
+
+// ============================================================
+// BUTTONS
+// ============================================================
+function updateButtons() {
+  const hasPos   = state.lat !== null;
+  const inRange  = state.distance !== null && state.distance <= state.officeRadius;
+  const btnIn    = document.getElementById('btnCheckin');
+  const btnOut   = document.getElementById('btnCheckout');
+
+  // Checkin: chỉ được 1 lần, phải có vị trí và trong phạm vi
+  btnIn.disabled  = !hasPos || !inRange || state.checkinDone;
+  // Checkout: phải checkin trước, phải trong phạm vi
+  btnOut.disabled = !hasPos || !inRange || !state.checkinDone;
+
+  if (state.checkinDone && btnIn) {
+    btnIn.innerHTML = '<span class="btn-icon">✅</span> Đã Check-in hôm nay';
+  }
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+async function submitChamCong(type) {
+  const btn = type === 'checkin'
+    ? document.getElementById('btnCheckin')
+    : document.getElementById('btnCheckout');
+
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> Đang gửi...`;
+
+  const payload = {
+    token:     state.token,
+    nv_id:     state.nvId,
+    ten_nv:    state.tenNv,
+    ma_nv:     state.maNv,
+    type:      type,
+    latitude:  state.lat,
+    longitude: state.lng,
+    accuracy:  state.accuracy,
+    distance:  state.distance,
+    timestamp: new Date().toISOString(),
+  };
+
+  try {
+    const res = await fetch(CONFIG.webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (res.ok) {
+      const label = type === 'checkin' ? 'Check-in' : 'Check-out';
+      const now = formatTime(new Date());
+      showResult('success', '🎉', `${label} thành công!`,
+        `Thời gian: ${now}\nKhoảng cách văn phòng: ${state.distance}m\nĐộ chính xác GPS: ±${state.accuracy}m`);
+
+      if (type === 'checkin') {
+        state.checkinDone = true;
+      } else {
+        state.checkoutCount++;
+      }
+      renderStatusBadges();
+      updateButtons();
+    } else {
+      throw new Error('Server trả về lỗi: ' + res.status);
+    }
+  } catch (e) {
+    showResult('error', '❌', 'Gửi thất bại', e.message + '\nVui lòng thử lại hoặc liên hệ admin.');
+    btn.disabled = false;
+    btn.innerHTML = type === 'checkin'
+      ? '<span class="btn-icon">✅</span> Check-in hôm nay'
+      : '<span class="btn-icon">🚪</span> Check-out';
+  }
+}
+
+// ============================================================
+// RESULT
+// ============================================================
+function showResult(type, icon, title, desc) {
+  const card = document.getElementById('cardResult');
+  const box  = document.getElementById('resultBox');
+  card.classList.remove('hidden');
+  box.className = 'result-box ' + type;
+  document.getElementById('resultIcon').textContent  = icon;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultDesc').textContent  = desc;
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById('btnCheckin').addEventListener('click',  () => submitChamCong('checkin'));
+document.getElementById('btnCheckout').addEventListener('click', () => submitChamCong('checkout'));
+
+startClock();
+loadUserFromParams();
+startGeolocation();
+</script>
+</body>
+</html>
